@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 
 const Login = () => {
   const { login } = useAuth()
+
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -11,8 +12,10 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+
     setError('')
     setLoading(true)
+
     try {
       await login(email, password)
     } catch (err) {
@@ -23,60 +26,136 @@ const Login = () => {
   }
 
   return (
-    <div className='min-h-screen bg-gray-100 flex items-center justify-center px-4'>
-      <div className='bg-white w-full max-w-md rounded-2xl shadow-lg p-8'>
-        
-        <h2 className='text-3xl font-bold text-gray-800 mb-2'>Welcome back</h2>
-        <p className='text-gray-500 mb-6 text-sm'>Login to your account to continue</p>
+    <div className="min-h-screen bg-linear-to-br from-slate-50 via-indigo-50 to-violet-50 flex items-center justify-center px-4 relative overflow-hidden">
 
-        {error && (
-          <div className='bg-red-50 text-red-500 text-sm px-4 py-3 rounded-lg mb-4 border border-red-200'>
-            {error}
+      {/* Background Effects */}
+      <div className="absolute top-20 left-10 h-72 w-72 bg-indigo-300 rounded-full blur-3xl opacity-10" />
+      <div className="absolute bottom-20 right-10 h-72 w-72 bg-violet-300 rounded-full blur-3xl opacity-10" />
+
+      <div className="relative z-10 w-full max-w-md">
+
+        {/* Logo / Brand */}
+        <div className="text-center mb-8">
+
+          <h1 className="text-4xl font-extrabold mb-2">
+            <span className="bg-linear-to-r from-indigo-600 via-violet-600 to-emerald-500 bg-clip-text text-transparent">
+              Welcome Back
+            </span>
+          </h1>
+
+          <p className="text-slate-500">
+            Sign in to continue your blogging journey
+          </p>
+
+        </div>
+
+        {/* Login Card */}
+        <div className="bg-white/80 backdrop-blur-xl border border-white rounded-3xl shadow-2xl overflow-hidden">
+
+          {/* Top Gradient Bar */}
+          <div className="h-2 bg-linear-to-r from-indigo-600 via-violet-600 to-emerald-500" />
+
+          <div className="p-8">
+
+            {/* Error */}
+            {error && (
+              <div className="mb-5 bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-xl text-sm">
+                ❌ {error}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-5">
+
+              {/* Email */}
+              <div>
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
+                  Email Address
+                </label>
+
+                <input
+                  type="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className="w-full px-5 py-3 rounded-2xl border border-slate-200 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                />
+              </div>
+
+              {/* Password */}
+              <div>
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
+                  Password
+                </label>
+
+                <input
+                  type="password"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  className="w-full px-5 py-3 rounded-2xl border border-slate-200 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                />
+              </div>
+
+              {/* Login Button */}
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-3.5 rounded-2xl bg-linear-to-r from-indigo-600 to-violet-600 text-white font-semibold shadow-lg hover:shadow-indigo-300 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {loading ? (
+                  <span className="flex justify-center items-center gap-2">
+                    <svg
+                      className="animate-spin h-5 w-5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                        opacity="0.25"
+                      />
+                      <path
+                        d="M22 12a10 10 0 00-10-10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      />
+                    </svg>
+                    Logging in...
+                  </span>
+                ) : (
+                  '🚀 Login'
+                )}
+              </button>
+
+            </form>
+
+            {/* Footer */}
+            <div className="mt-8 text-center">
+
+              <p className="text-slate-500 text-sm">
+                Don't have an account?
+              </p>
+
+              <Link
+                to="/register"
+                className="inline-block mt-2 text-indigo-600 font-semibold hover:text-violet-600 transition"
+              >
+                Create Account →
+              </Link>
+
+            </div>
+
           </div>
-        )}
 
-        <form onSubmit={handleSubmit} className='space-y-4'>
-          <div>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>Email</label>
-            <input
-              type='email'
-              placeholder='you@example.com'
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className='w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent'
-            />
-          </div>
-
-          <div>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>Password</label>
-            <input
-              type='password'
-              placeholder='••••••••'
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className='w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent'
-            />
-          </div>
-
-          <button
-            type='submit'
-            disabled={loading}
-            className='w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed'
-          >
-            {loading ? 'Logging in...' : 'Login'}
-          </button>
-        </form>
-
-        <p className='text-center text-sm text-gray-500 mt-6'>
-          Don't have an account?{' '}
-          <Link to='/register' className='text-blue-600 font-medium hover:underline'>
-            Register
-          </Link>
-        </p>
+        </div>
 
       </div>
+
     </div>
   )
 }
